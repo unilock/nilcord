@@ -32,12 +32,8 @@ public class NilcordFabric implements ModInitializer {
         ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
             Nilcord.playerChatMessage(sender, message.decoratedContent());
         });
-        ServerPlayerEvents.JOIN.register(player -> {
-            Nilcord.playerJoin(player);
-        });
-        ServerPlayerEvents.LEAVE.register(player -> {
-            Nilcord.playerLeave(player);
-        });
+        ServerPlayerEvents.JOIN.register(Nilcord::playerJoin);
+        ServerPlayerEvents.LEAVE.register(Nilcord::playerLeave);
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
             if (entity instanceof ServerPlayer player) {
                 Nilcord.playerDeath(player, damageSource);
