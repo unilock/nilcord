@@ -94,7 +94,7 @@ public class TextUtils {
     public static Component parseMessage(String template, ServerPlayer player, Component message) {
         MutableComponent unspoiled = MutableComponent.create(PlainTextContents.EMPTY);
 
-        message.visit((style, literal) -> {
+        message.visitWithoutResult((style, literal) -> {
             if (CharMatcher.is(literal.charAt(0)).matchesAllOf(literal.substring(1))) {
                 if (style.getHoverEvent() instanceof HoverEvent.ShowText(Component hoverComponent)) {
                     unspoiled.append("||" + hoverComponent.getString() + "||");
