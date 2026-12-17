@@ -1,5 +1,4 @@
 modLoader = "javafml"
-loaderVersion = "${neoforge_loader_version_range}"
 license = "${license}"
 issueTrackerURL="https://github.com/unilock/nilcord/issues"
 
